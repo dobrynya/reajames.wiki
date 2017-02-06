@@ -1,8 +1,8 @@
 JmsReceiver
 ===========
-JmsReceiver is desined as described in its name for listening a JMS destination and passing arrived messages for processing by downstream.
+JmsReceiver is desined as described in its name for listening a JMS destination and passing arrived messages for processing by downstream. As a destination ReaJames supports Queue, Topic, TemporaryQueue, TemporaryTopic.
 
-Create JmsReceiver
+Create JmsReceiver as follows
 ```scala
 import ru.reajames._
 import org.reactivestreams.Publisher
