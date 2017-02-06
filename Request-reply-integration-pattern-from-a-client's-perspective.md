@@ -30,7 +30,8 @@ object ClientRequestReply extends App {
   val requestFactory = 
      (session: Session, req: ClientRequest) = session.createTextMessage(req.asText)
 
-  clientRequests.runWith(Sink.fromSubscriber(new JmsSender(connectionHolder, serverResponse, enrichReplyTo(requestFactory))))  
+  clientRequests.runWith(Sink.fromSubscriber(new JmsSender(connectionHolder, 
+    serverInput, enrichReplyTo(serverResponse)(requestFactory))))  
 
   Source.fromPublisher(new JmsReceiver(connectionHolder, serverResponse).collect {
     case msg: TextMessage => msg.getText
