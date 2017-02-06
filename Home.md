@@ -1,6 +1,6 @@
 ReaJames
 ========
-ReaJaMeS adapts Java Messaging Service to [Reactive Streams](http://www.reactive-streams.org/) interfaces.
+ReaJaMeS adapts Java Messaging Service a.k.a. JMS to [Reactive Streams](http://www.reactive-streams.org/) interfaces.
 
 Reactive Streams describe three main components which form data stream:
 
