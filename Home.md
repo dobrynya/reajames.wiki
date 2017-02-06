@@ -7,7 +7,7 @@ Reactive Streams describe three main components which form data stream:
 * **Publisher** is a source of events or messages
 * **Subscriber** is a consumer of event or messages
 * **Processor** is a mediator component being Publisher and Subscriber at the same time 
-* **Subscription **is a component for controlling lifecycle and backpreassure
+* **Subscription** is a component for controlling lifecycle and backpreassure
 
 ReaJames supplies the following components:
 * **ConnectionHolder** to open connection by provided JMS ConnectionFactory and reuse open connection by all component
