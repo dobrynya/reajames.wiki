@@ -11,13 +11,14 @@ import scala.concurrent.ExecutionContext
 
 def connectionFactory: ConnectionFactory
 
-implicit val executionContext: ExecutionContext
+// this thread pool will be used to blockingly receive messages
+implicit val executionContext: ExecutionContext 
 
 val connectionHolder = new ConnectionHolder(connectionFactory)
 
 val inputQueue: DestinationFactory = Queue("input-queue")
 
-val receiver: Publisher[Message] = new JmsReceiver(connectionHolder, inputQueue)(executionContext)
+val receiver: Publisher[Message] = new JmsReceiver(connectionHolder, inputQueue)
 
 receiver.subscribe(new OnNextSubscriber(message => println(message))
 
