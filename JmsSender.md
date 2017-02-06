@@ -2,6 +2,8 @@ JmsSender
 =========
 JmsSender is intended for sending messages to a JMS destination. As destinations ReaJames supports Queue, Topic, TemporaryQueue, TemporaryTopic.
 
+When subscribed JmsSender requests one message by one to minimize possibility of lost messages so I advise to buffer messages in previous stages to improve throughput.
+
 Sender required a message factory (aka message serializer) to be provided by clients as it needs to convert data element to a JMS Message.
 ```scala
 import ru.reajames._
