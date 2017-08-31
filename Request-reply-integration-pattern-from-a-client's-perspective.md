@@ -28,7 +28,7 @@ object ClientRequestReply extends App {
   val serverResponse = TemporaryQueue()
 
   val requestFactory = 
-     (session: Session, req: ClientRequest) = session.createTextMessage(req.asText)
+     (session: Session, req: ClientRequest) => session.createTextMessage(req.asText)
 
   clientRequests.runWith(Sink.fromSubscriber(new JmsSender(connectionHolder, 
     serverInput, enrichReplyTo(serverResponse)(requestFactory))))  
