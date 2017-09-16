@@ -19,5 +19,5 @@ ReaJames does not block calling thread as it operates on provided thread pool (s
 When requested JmsReceiver listens a JMS destination blocking one of threads in the thread pool. Message processing happens on the same thread. When there is no request to receive or send messages ReaJames releases blocked thread, it aims to minimizing resource consumption.
 
 Benefits 
-* unified interfaces and interoperability with other RS implementations and frameworks such as Akka Streams etc, clearly specified behaviour
+* unified interfaces and interoperability with other RS implementations and frameworks such as Akka Streams etc, clearly specified behavior
 * great simplification of client code when using JMS as a transport
