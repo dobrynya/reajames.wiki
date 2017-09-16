@@ -55,3 +55,15 @@ val routingMessageFactory: DestinationAwareMessageFactory[Data] = (session: Sess
 
 val sender = new JmsSender[Data](connectionHolder, routingMessageFactory)
 ```
+
+It is possible to subscribe to JmsSender's events such as stream completed or failed. For example we can process a failure when sending messages to a broker as follows
+
+```scala
+val sender: Subscriber[String] = new JmsSender(connectionHolder, output, serializer)
+sender.subscribe(new Subscriber[Nothing] {
+  def onSubscribe(s: Subscription): Unit = ()
+  def onError(t: Throwable) = (/* do something on failed stream */)
+  def onComplete() = (/* do something on completed stream */)
+  def onNext(t: Nothing) = ??? // never being called
+})
+```
